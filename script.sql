@@ -266,22 +266,22 @@ WHERE id_viaje NOT IN (
 );
 
 
---- Reto 11. Mostrar las reservas confirmadas del sistema creadas en noviembre de 2026.
+--- Reto 11. Mostrar las reservas confirmadas del sistema creadas en marzo de 2026.
 SELECT id_reserva, fecha_reserva, importe_total, estado
 FROM reservas
 WHERE estado = 'confirmada'
-  AND fecha_reserva BETWEEN '2026-11-01' AND '2026-11-30'
+  AND fecha_reserva BETWEEN '2026-03-01' AND '2026-03-30'
 ORDER BY fecha_reserva;
 
 
---- Reto 12. Listar los clientes de la agencia cuyo apellido empiece por la letra M.
+--- Reto 12. Listar los clientes de la agencia cuyo apellido empiece por la letra O.
 SELECT nombre, apellidos, email
 FROM clientes
-WHERE apellidos ILIKE 'M%'
+WHERE apellidos ILIKE 'O%'
 ORDER BY apellidos;
 
 
---- Reto 13. Mostrar el viaje más costoso y el más económico del catálogo unificados.
+--- Reto 13. Mostrar el viaje más caro y el más económico del catálogo unificados.
 (SELECT nombre, precio_base, 'MÁS CARO' AS clasificacion 
  FROM viajes 
  ORDER BY precio_base DESC 
@@ -297,7 +297,7 @@ UNION ALL
 -- SUB-BLOQUE B: DIAGNÓSTICO Y OPTIMIZACIÓN DE CONSULTAS (ÍNDICES)
 -- -----------------------------------------------------------------------------
 
---- Caso 1. El reto original de la guía práctica (Índice Compuesto Estándar)
+--- Caso 1. Índice Compuesto Estándar
 EXPLAIN SELECT * FROM reservas WHERE id_viaje = 1 AND estado = 'confirmada';
 CREATE INDEX idx_reservas_viaje_estado ON reservas (id_viaje, estado);
 EXPLAIN SELECT * FROM reservas WHERE id_viaje = 1 AND estado = 'confirmada';
