@@ -14,7 +14,7 @@ Este proyecto demuestra mis competencias profesionales como **DBA Junior** en el
 
 ## 📂 Estructura del Proyecto
 
-El script SQL está unificado y estructurado siguiendo el orden lógico de un despliegue real en producción:
+El script SQL está unificado y estructurado siguiendo el orden lógico:
 
 1.  **SECCIÓN 1: Arquitectura de Datos e Integridad Referencial (DDL/DML)**
     *   Creación del esquema relacional y carga de datos iniciales.

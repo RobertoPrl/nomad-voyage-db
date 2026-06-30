@@ -281,16 +281,13 @@ WHERE apellidos ILIKE 'O%'
 ORDER BY apellidos;
 
 
---- Reto 13. Mostrar el viaje más caro y el más económico del catálogo unificados.
-(SELECT nombre, precio_base, 'MÁS CARO' AS clasificacion 
- FROM viajes 
- ORDER BY precio_base DESC 
- LIMIT 1)
-UNION ALL
-(SELECT nombre, precio_base, 'MÁS BARATO' AS clasificacion 
- FROM viajes 
- ORDER BY precio_base ASC 
- LIMIT 1);
+--- Reto 13. Mostrar el precio base del viaje más caro.
+SELECT MAX(precio_base) AS precio_mas_caro
+FROM viajes;
+
+--- Reto 13 (Continuación). Mostrar el precio base del viaje más barato.
+SELECT MIN(precio_base) AS precio_mas_barato
+FROM viajes;
 
 
 -- -----------------------------------------------------------------------------
